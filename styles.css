@@ -563,3 +563,5 @@ h1 { font-size: clamp(5.2rem, 13.5vw, 12.5rem); line-height: .9; }
 .device.web::before { content: ""; position: absolute; top: 100%; left: 50%; width: 14%; height: calc(var(--pw) * .075); transform: translateX(-50%); background: linear-gradient(#2c3356, #1c2140); }
 .device.web::after { content: ""; position: absolute; top: calc(100% + var(--pw) * .075); left: 50%; width: 32%; height: 7px; transform: translateX(-50%); border-radius: 7px 7px 3px 3px; background: #1c2140; }
 @media (max-width: 760px) { .spin-web .spin-stage { --pw: 250px; } }
+/* Docent snapshot: thin black border */
+.view img.dc-shot { box-sizing: border-box; padding: clamp(12px, 2.4%, 26px); border: 1px solid #1c2140; border-radius: 4px; background: #ebe7e0; }
