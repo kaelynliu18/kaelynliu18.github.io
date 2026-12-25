@@ -664,7 +664,7 @@ document.querySelectorAll('.reach a[href^="mailto:"], .foot-mail').forEach((a) =
       tn.replaceWith(frag);
     });
   });
-  const fit = () => machine.style.setProperty('--k', Math.min(1.4, Math.max(.95, innerWidth / 1050)).toFixed(3));
+  const fit = () => machine.style.setProperty('--k', Math.min(1.4, Math.max(.75, Math.min(innerWidth / 1050, innerHeight / 880))).toFixed(3));
   fit(); addEventListener('resize', fit);
   const feed = (lineBottom) => { paper.style.transform = `translateY(${(paper.offsetHeight - lineBottom - 82).toFixed(1)}px)`; };
   const strike = () => {

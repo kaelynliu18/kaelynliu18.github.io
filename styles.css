@@ -256,7 +256,7 @@ h2 { font-weight: 800; font-size: clamp(2.2rem, 4.4vw, 3.6rem); letter-spacing: 
 #name .hi { display: block; font-size: .3em; line-height: 1.05; margin-bottom: .02em; letter-spacing: -.01em; }
 /* with the bucket intro, it starts just past the bucket's mouth and sits above the paint */
 .spill #name { align-self: flex-start; width: fit-content; text-align: center; margin-left: 1em; margin-top: -1.35em; }
-.spill h1#name { font-size: clamp(4.6rem, 11.9vw, 11rem); }   /* 0.88 of the usual size; the splat keeps its size (NAME_K in main.js) */   /* "Hi, I'm" centred over the name, both centred in the splat */
+.spill h1#name { font-size: clamp(3.6rem, min(11.9vw, 14.5vh), 11rem); }   /* by height too, so short laptop screens get a smaller hero than tall monitors */   /* 0.88 of the usual size; the splat keeps its size (NAME_K in main.js) */   /* "Hi, I'm" centred over the name, both centred in the splat */
 .spill #name .hi { position: relative; z-index: 2; }
 /* the major and current role are typed out on the typewriter */
 .typing .tw:not(.on), .typing .now .dot:not(.on) { visibility: hidden; }
