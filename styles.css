@@ -215,7 +215,7 @@ h2 { font-weight: 800; font-size: clamp(2.2rem, 4.4vw, 3.6rem); letter-spacing: 
 @media (prefers-reduced-motion: reduce) { .copied { transition: none; } }
 /* Pen cursor everywhere (eraser while erasing) */
 @media (hover: hover) {
-  html, html * { cursor: url("assets/cursor-brush.svg?v=2") 2 19, auto !important; }
+  html, html * { cursor: url("assets/cursor-brush.svg?v=5") 2 19, auto !important; }
   .erasing, .erasing * { cursor: url("assets/cursor-eraser.svg?v=2") 10 10, auto !important; }
 }
 .painting, .painting * { user-select: none; }
@@ -252,9 +252,45 @@ h2 { font-weight: 800; font-size: clamp(2.2rem, 4.4vw, 3.6rem); letter-spacing: 
 .nm { display: inline-block; white-space: nowrap; }
 .nm .ch { display: inline-block; animation: rise .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--d) * 50ms + 120ms); }
 .nm .sp { width: .26em; }
+/* "Hi, I'm" on a smaller line above the name */
+#name .hi { display: block; font-size: .3em; line-height: 1.05; margin-bottom: .02em; letter-spacing: -.01em; }
+/* with the bucket intro, it starts just past the bucket's mouth and sits above the paint */
+.spill #name { align-self: flex-start; width: fit-content; text-align: center; margin-left: 1em; margin-top: -1.35em; }
+.spill h1#name { font-size: clamp(4.6rem, 11.9vw, 11rem); }   /* 0.88 of the usual size; the splat keeps its size (NAME_K in main.js) */   /* "Hi, I'm" centred over the name, both centred in the splat */
+.spill #name .hi { position: relative; z-index: 2; }
+/* the major and current role are typed out on the typewriter */
+.typing .tw:not(.on), .typing .now .dot:not(.on) { visibility: hidden; }
+/* the typewriter: bottom right of the hero; the paper feeds up out of it as the lines are typed */
+.tw-machine { position: absolute; right: 2%; bottom: calc(8vh + 20px); width: 360px; height: 150px; z-index: 31; scale: var(--k, 1); transform-origin: 100% 100%; }
+.tw-machine:not(.in) { transform: translateY(40px) scale(.6); opacity: 0; }
+.tw-machine.in { animation: tw-hop .55s cubic-bezier(.3,1.6,.5,1) both; }
+.tw-machine.in.clack .tw-body { animation: tw-clack .08s ease-out; }
+@keyframes tw-hop { from { transform: translateY(40px) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes tw-clack { 50% { transform: translateY(1.5px); } }
+.tw-body { position: absolute; left: 0; bottom: 0; width: 360px; height: 150px; overflow: visible; }
+.tw-key { transition: transform .06s; }
+.tw-key.down { transform: translateY(2.5px); }
+.tw-body, .tw-roller { filter: url(#brushy); }
+.tw-carriage { position: absolute; left: -10px; bottom: 114px; width: 380px; height: 40px; z-index: 1; }
+.tw-roller { position: absolute; inset: 0; width: 380px; height: 40px; overflow: visible; }
+.tw-slot { position: absolute; left: 20px; right: 20px; bottom: 20px; height: 440px; overflow: hidden; padding: 0 6px; }
+.tw-paper { position: absolute; left: 6px; right: 6px; bottom: 0; padding: 16px 14px 140px; background: #fffdf7; border: 1.5px solid #34416d; border-bottom: 0; border-radius: 3px 3px 0 0;
+  box-shadow: 3px 0 0 rgba(28,33,64,.08); transition: transform .28s cubic-bezier(.3,1.3,.5,1); text-align: left; }
+.spill .hero .tw-paper p { margin: 0; font-family: "American Typewriter", "Courier Prime", "Courier New", monospace; font-size: 17.5px; line-height: 1.42; color: #1c2140; white-space: normal; animation: none; }
+.spill .hero .tw-paper .now { margin-top: 14px; display: flex; gap: 7px; font-size: 25px; line-height: 1.2; white-space: nowrap; letter-spacing: -.01em; }
+
 .nm .idot { position: relative; }
 .nm .ball { position: absolute; left: 50%; top: .035em; width: .17em; height: .17em; margin-left: -.067em; animation: ball-x 1.3s cubic-bezier(.25,.6,.35,1) both; animation-delay: .45s; }
 .nm .ball svg { display: block; width: 100%; height: 100%; transform-origin: 50% 100%; animation: ball-y 1.3s linear both; animation-delay: .45s; }
+/* the paint-bucket intro (main.js) pours the letters and the ball out itself: they wait hidden until they leave the bucket */
+.spill .nm .ch, .spill .nm .ball, .spill .nm .ball svg { animation: none; }
+.spill:not(.spill-done) .nm .ch:not(.out), .spill:not(.spill-done) .nm .ball:not(.out) { opacity: 0; }
+/* the splat's arms reach past the name; keep the lines under it readable on top */
+.spill .hero .edu, .spill .hero-pitch { position: relative; z-index: 31; animation: none; }   /* the name's h1 sits at 30; the words fly in instead of fading */
+.spill .fly { display: inline-block; }
+/* room under the name for the splat, so it doesn't run into the lines below (the hero is centred, so the name rises too) */
+.spill .hero .edu { margin-top: calc(clamp(26px, 3.2vw, 44px) + min(4.6vw, 70px)); }
+.spill:not(.spill-done) .fly:not(.out) { opacity: 0; }
 @keyframes rise { from { opacity: 0; transform: translateY(.35em); } }
 @keyframes ball-x { from { transform: translateX(-4.6em); } to { transform: translateX(0); } }
 @keyframes ball-y {
@@ -309,12 +345,10 @@ h1 { font-size: clamp(4.4rem, 11.5vw, 10.5rem); position: relative; z-index: 30;
 /* ---------- ePill ---------- */
 .blurb b { color: var(--ink); font-weight: 700; }
 .blurb + .blurb { margin-top: 10px; }
-#ep-data { justify-content: center; }
 .detail-fig .pipe-flow { display: block; width: 100%; height: auto; max-height: none; }
 @media (max-width: 760px) { .detail-fig .pipe-flow { max-height: none; } }
 
 /* ---------- ePill: app screens on a sideways track; the caption follows the centered phone ---------- */
-#ep-app { justify-content: center; }
 .spin { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
 /* a ring of phones in 3D: the stage gives perspective, the list turns, each phone stands on the circle */
 .spin-stage { --pw: clamp(150px, 15vw, 200px); position: relative; width: 100%; height: calc(var(--pw) * 2.04 + 48px); perspective: 1200px; overflow-x: clip; cursor: grab; touch-action: pan-y; outline-offset: -2px; user-select: none; }
@@ -347,7 +381,6 @@ h1 { font-size: clamp(5.2rem, 13.5vw, 12.5rem); line-height: .9; }
 .md-stack .md-anat { border-radius: 4px; }
 .md-step { margin: 4px 0 -2px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
 .detail-fig figcaption a { color: inherit; }
-#md-model, #md-pred { justify-content: center; }
 /* the results graph and its caption share one width: as wide as fits, capped by height so the graph never letterboxes */
 #md-pred { --pred-w: min(82%, 560px, calc(min(56vh, 500px) * 1596 / 1056)); }
 .detail-fig .md-pred { display: block; align-self: center; width: var(--pred-w); height: auto; max-height: none; }
@@ -469,11 +502,6 @@ h1 { font-size: clamp(5.2rem, 13.5vw, 12.5rem); line-height: .9; }
 .nav-links a.nav-pill[aria-current="page"] { background: #24404a; color: #fff; }
 @media (max-width: 560px) { .cf-row { grid-template-columns: 1fr; } }
 
-/* "Contact me" under the now line */
-.hero-reach { margin-top: 40px; font-size: 14px; }
-.hero-reach a { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; }
-.hero-reach a .i { transition: transform .3s var(--ease); }
-.hero-reach a:hover .i { transform: translateX(3px); }
 
 /* Project panel: description on the left, figures on the right (phones keep the figure on top) */
 @media (min-width: 761px) {
@@ -556,7 +584,6 @@ h1 { font-size: clamp(5.2rem, 13.5vw, 12.5rem); line-height: .9; }
 .views::-webkit-scrollbar { display: none; }
 .views button { white-space: nowrap; flex: none; }
 /* DepositBack: the same ring as ePill, each app screen in its own desktop monitor (bezel, neck and foot) */
-#db-app { justify-content: center; }
 .spin-web .spin-stage { --pw: clamp(240px, min(30vw, (100svh - 330px) * .95), 460px); height: calc(var(--pw) / 1.2 + var(--pw) * .12 + 50px); }
 .device.web { position: relative; padding: 7px; border-radius: 14px; background: #1c2140; box-shadow: 0 22px 30px -20px rgba(28,33,64,.6); }
 .device.web img { aspect-ratio: 1600 / 1330; object-fit: cover; object-position: top; border-radius: 6px; background: #f2f0fd; }
@@ -564,4 +591,47 @@ h1 { font-size: clamp(5.2rem, 13.5vw, 12.5rem); line-height: .9; }
 .device.web::after { content: ""; position: absolute; top: calc(100% + var(--pw) * .075); left: 50%; width: 32%; height: 7px; transform: translateX(-50%); border-radius: 7px 7px 3px 3px; background: #1c2140; }
 @media (max-width: 760px) { .spin-web .spin-stage { --pw: 250px; } }
 /* Docent snapshot: thin black border */
-.view img.dc-shot { box-sizing: border-box; padding: clamp(12px, 2.4%, 26px); border: 1px solid #1c2140; border-radius: 4px; background: #ebe7e0; }
+/* Docent: the whole figure takes the app's own beige, so the snapshot sits in it with no frame */
+#d-docent .detail-fig:has(#dc-app:not([hidden])) { background: #ebe7e0; }
+/* the snapshot is a long page: it scrolls inside the figure, under the tabs */
+#dc-app { flex: 1 1 0; min-height: 0; overflow-y: auto; padding-bottom: 0; margin-bottom: 20px; scrollbar-width: thin; }
+#dc-app img.dc-shot { max-height: none; }
+/* window ends halfway through the 4th museum (y 2293 of the 2260-wide shot); the rest scrolls */
+#d-docent .detail-fig { container-type: inline-size; }
+#dc-app { max-height: calc(20px + 100cqw * 2293 / 2260); }
+@media (max-width: 760px) { #dc-app { flex: none; } }
+.view img.dc-shot { background: #ebe7e0; }
+
+/* SecondServe user flow: three screens with arrows between */
+.ux-flow { display: flex; align-items: center; gap: 0; width: 100%; }
+.ux-step { flex: 1 1 0; min-width: 0; }
+.view .ux-step img { display: block; width: 100%; height: auto; max-height: none; background: none; }
+.ux-arrow { flex: 0 0 4.2%; display: flex; justify-content: center; }
+.ux-arrow svg { width: 100%; height: auto; }
+
+/* with a project open, the brush paints on its own sheet over the panel; multiply keeps the text readable */
+#pink { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 15; pointer-events: none; mix-blend-mode: multiply; display: none; }
+.project-open #pink { display: block; }
+.project-open #trail { z-index: 15; mix-blend-mode: multiply; }
+
+/* every project figure sits a couple of lines under its tabs instead of floating mid-panel */
+.view { justify-content: flex-start; padding-top: 20px; padding-bottom: 40px; }
+
+/* every open project is the same full height; figures sit at the top, spare room falls to the bottom */
+@media (min-width: 761px) {
+  .views { flex-shrink: 0; }
+  .detail-fig { overflow-y: auto; }
+  .md-fw { max-height: clamp(260px, calc(100vh - 640px), 460px); }
+}
+/* on tall screens every panel stops 3 lines (81px) under Docent's snapshot window instead of running to the bottom */
+@media (min-width: 761px) { .stage { max-height: 983px; } }
+
+/* the paint drip that flows down through the gaps between the project tiles */
+.drip { position: absolute; z-index: 32; pointer-events: none; overflow: visible; }
+@media (max-width: 760px) { .drip { display: none; } }
+.spill #name .nm { color: #3b5442; }   /* deep green letters on the sage paint */
+.spill #name .hi { font-family: var(--display); font-style: normal; font-weight: 600; text-transform: uppercase; letter-spacing: .18em; font-size: .15em; color: #5a7360; margin-bottom: .3em; }
+.spill .hero .tw-paper .edu { max-width: 280px; }   /* keep the major breaking as three tidy lines */
+.tw-paper .rot.cyc::after { content: ""; display: inline-block; width: 1.5px; height: 1em; margin-left: 1px; vertical-align: -.12em; background: currentColor; animation: tw-caret 1s steps(1) infinite; }
+@keyframes tw-caret { 50% { opacity: 0; } }
+.tw-paper .nn { color: var(--accent); }   /* the rotating noun */
