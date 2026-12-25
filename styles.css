@@ -255,13 +255,13 @@ h2 { font-weight: 800; font-size: clamp(2.2rem, 4.4vw, 3.6rem); letter-spacing: 
 /* "Hi, I'm" on a smaller line above the name */
 #name .hi { display: block; font-size: .3em; line-height: 1.05; margin-bottom: .02em; letter-spacing: -.01em; }
 /* with the bucket intro, it starts just past the bucket's mouth and sits above the paint */
-.spill #name { align-self: flex-start; width: fit-content; text-align: center; margin-left: 1em; margin-top: -1.35em; }
+.spill #name { align-self: flex-start; width: fit-content; text-align: center; margin-left: 2.2em; margin-top: -1.35em; }
 .spill h1#name { font-size: clamp(3.6rem, min(11.9vw, 14.5vh), 11rem); }   /* by height too, so short laptop screens get a smaller hero than tall monitors */   /* 0.88 of the usual size; the splat keeps its size (NAME_K in main.js) */   /* "Hi, I'm" centred over the name, both centred in the splat */
 .spill #name .hi { position: relative; z-index: 2; }
 /* the major and current role are typed out on the typewriter */
 .typing .tw:not(.on), .typing .now .dot:not(.on) { visibility: hidden; }
 /* the typewriter: bottom right of the hero; the paper feeds up out of it as the lines are typed */
-.tw-machine { position: absolute; right: 2%; bottom: calc(8vh + 20px); width: 360px; height: 150px; z-index: 31; scale: var(--k, 1); transform-origin: 100% 100%; }
+.tw-machine { position: absolute; right: min(15%, calc((100% - 100vw) / 2 + 14vw)); bottom: calc(8vh + 20px); width: 360px; height: 150px; z-index: 31; scale: var(--k, 1); transform-origin: 100% 100%; }
 .tw-machine:not(.in) { transform: translateY(40px) scale(.6); opacity: 0; }
 .tw-machine.in { animation: tw-hop .55s cubic-bezier(.3,1.6,.5,1) both; }
 .tw-machine.in.clack .tw-body { animation: tw-clack .08s ease-out; }

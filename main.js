@@ -666,7 +666,7 @@ document.querySelectorAll('.reach a[href^="mailto:"], .foot-mail').forEach((a) =
   });
   const fit = () => machine.style.setProperty('--k', Math.min(1.4, Math.max(.75, Math.min(innerWidth / 1050, innerHeight / 880))).toFixed(3));
   fit(); addEventListener('resize', fit);
-  const feed = (lineBottom) => { paper.style.transform = `translateY(${(paper.offsetHeight - lineBottom - 82).toFixed(1)}px)`; };
+  const feed = (lineBottom) => { paper.style.transform = `translateY(${(paper.offsetHeight - lineBottom - 57).toFixed(1)}px)`; };
   const strike = () => {
     const k = keys[(Math.random() * (keys.length - 1)) | 0];
     k.classList.add('down'); setTimeout(() => k.classList.remove('down'), 70);
@@ -713,7 +713,17 @@ document.querySelectorAll('.reach a[href^="mailto:"], .foot-mail').forEach((a) =
 
   const start = () => {
     // the name is set a little smaller than the splat was designed for; the art keeps its size, in units of the old em
-    const NAME_K = 0.88, fs0 = parseFloat(getComputedStyle(h1).fontSize), em = fs0 / NAME_K;
+    const NAME_K = 0.78, fs0 = parseFloat(getComputedStyle(h1).fontSize), em = fs0 / NAME_K;
+    // centre the bucket + splat + name in the room left of the typewriter, whatever the screen
+    {
+      const mKs = parseFloat(machine.style.getPropertyValue('--k')) || 1;
+      const mLeft = hero.getBoundingClientRect().right - parseFloat(getComputedStyle(machine).right) - machine.offsetWidth * mKs;
+      const cur = parseFloat(getComputedStyle(h1).marginLeft) || 0, base = h1.getBoundingClientRect().left - cur;
+      const Wn = nm.offsetWidth, room = [Math.max(base, 8), mLeft - 0.2 * em];
+      const c = (room[0] + room[1]) / 2 + 0.45 * em;              // the bucket hangs further out on the left than the splat does on the right
+      const ml = Math.max(1.25 * em, c - Wn / 2 - base);
+      h1.style.marginLeft = (ml / fs0).toFixed(3) + 'em';
+    }
     const probe = document.createElement('span'); probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
     nm.appendChild(probe); const yb = probe.offsetTop; probe.remove();
     const W = nm.offsetWidth, nr = nm.getBoundingClientRect();
@@ -759,11 +769,15 @@ document.querySelectorAll('.reach a[href^="mailto:"], .foot-mail').forEach((a) =
     const eduTop = yb + 0.72 * em;   // how far below the name the paint may reach
     const leftX = 10 - nr.left;
     const mr = hero.getBoundingClientRect().right - parseFloat(getComputedStyle(machine).right), mK = parseFloat(machine.style.getPropertyValue('--k')) || 1;
-    const rightX = mr - machine.offsetWidth * mK - 24 - nr.left;                                          // and short of the typewriter                                                                          // the screen's left edge
+    const rightX = mr - machine.offsetWidth * mK - 24 - nr.left;
+    // the top of the typewriter's paper once it has fed up (about 155px above the machine at k = 1): paint over there stays above it
+    const paperTop = hero.getBoundingClientRect().bottom - parseFloat(getComputedStyle(machine).bottom) - machine.offsetHeight * mK - 130 * mK - 18 - nr.top;
+    const floorAt = (x) => x > rightX - 0.1 * em ? Math.min(eduTop, paperTop) : eduTop;                                          // and short of the typewriter                                                                          // the screen's left edge
     const top = hr.top - nr.top, bot = yb + 0.14 * em;
     const E = { x: W / 2, y: (top + bot) / 2 + 0.04 * em, rx: W / 2 + 0.42 * em };   // the name sits in the middle of the splat, a touch high so it isn't top-heavy
     E.rx = Math.max(W / 2 + 0.12 * em, Math.min(E.rx, (rightX - E.x) / 1.14));   // the body stays clear of the typewriter
-    E.ry = Math.min((bot - top) / 2 + 0.42 * em, (eduTop - E.y - 0.3 * em) / 1.06);   // the wobbly rim stays clear of the scroll cue
+    E.ry = Math.min((bot - top) / 2 + 0.42 * em, (eduTop - E.y - 0.3 * em) / 1.06);
+    if (E.x + E.rx * 1.1 > rightX) E.ry = Math.max((bot - top) / 2 + 0.1 * em, Math.min(E.ry, (paperTop - E.y) / 1.02));   // its right side reaches over the paper   // the wobbly rim stays clear of the scroll cue
     // the bucket rests off the splat's top-left, its mouth just touching the rim (centre and tilt: mouth down and to the right)
     const REST = { a: 1.66 }, mx0 = E.x - E.rx * 0.8, my0 = E.y - E.ry * 0.78;
     REST.x = mx0 - Math.sin(REST.a) * (bh / 2 + lip) - 0.2 * em; REST.y = my0 + Math.cos(REST.a) * (bh / 2 + lip) - 0.4 * em;
@@ -834,7 +848,7 @@ document.querySelectorAll('.reach a[href^="mailto:"], .foot-mail').forEach((a) =
       const kind = Math.random();
       let len = (kind < .35 ? rnd(.6, .95) : kind < .75 ? rnd(.3, .5) : rnd(.14, .24)) * em;
       if (Math.sin(out) < -.3) len *= .75;                                // shorter arms up top, so it isn't top-heavy
-      if (Math.sin(out) > 0) len = Math.min(len, (eduTop - 0.18 * em - y0) / Math.sin(out));
+      if (Math.sin(out) > 0) len = Math.min(len, (floorAt(x0 + Math.cos(out) * len) - 0.18 * em - y0) / Math.sin(out));
       if (Math.sin(out) < 0) len = Math.min(len, (y0 - navY - 0.2 * em) / -Math.sin(out));
       if (Math.cos(out) < 0) len = Math.min(len, (x0 - leftX - 0.2 * em) / -Math.cos(out));
       if (Math.cos(out) > 0) len = Math.min(len, (rightX - x0 - 0.2 * em) / Math.cos(out));
@@ -848,6 +862,7 @@ document.querySelectorAll('.reach a[href^="mailto:"], .foot-mail').forEach((a) =
     for (let k = 0; k < 30; k++) {
       const a = rnd(0, Math.PI * 2), d = rnd(1.08, Math.sin(a) < 0 ? 1.42 : 1.55) * wob(a);
       const x = E.x + Math.cos(a) * E.rx * d, y = E.y + Math.sin(a) * E.ry * d;
+      if (y > floorAt(x) - 0.1 * em) continue;
       fleck(x, y, lerp(.15, .075, (d - 1.08) / .55) * em * rnd(.8, 1.15), Math.atan2((y - E.y) / E.ry, (x - E.x) / E.rx) + rnd(-.25, .25), at(x, y) + .04);
     }
 
