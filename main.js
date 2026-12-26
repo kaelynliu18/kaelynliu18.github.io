@@ -760,7 +760,7 @@ document.querySelectorAll('.reach a[href^="mailto:"], .foot-mail').forEach((a) =
     const goo = el('g', { filter: `url(#${fid})`, fill: PAINT }, back);
 
     // the bucket swings in from off the left edge and stays tipped up above the K, pouring; its base runs off the screen
-    const bw = 1.0 * em, bh = 1.14 * em, lip = 0.07 * em;
+    const bw = 0.82 * em, bh = 0.93 * em, lip = 0.06 * em;
     const mouthOf = (x, y, a) => [x + Math.sin(a) * (bh / 2 + lip), y - Math.cos(a) * (bh / 2 + lip)];
     const tIn = 0.22, tTip = 0.32;   // in upright, then a quick tip
     // centre the splat on the whole name block ("Hi, I'm" over "Kaelyn!")
