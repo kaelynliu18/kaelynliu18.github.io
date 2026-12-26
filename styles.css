@@ -219,14 +219,14 @@ h2 { font-weight: 800; font-size: clamp(2.2rem, 4.4vw, 3.6rem); letter-spacing: 
   .erasing, .erasing * { cursor: url("assets/cursor-eraser.svg?v=2") 10 10, auto !important; }
 }
 .painting, .painting * { user-select: none; }
-.ink-tools { position: absolute; top: calc(var(--nav-h) + 10px); right: var(--gutter); z-index: 19; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.ink-tools { position: fixed; top: calc(var(--nav-h) + 10px); right: var(--gutter); z-index: 19; display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .ink-btns { display: flex; gap: 4px; }
 .ink-btns[hidden] { display: none; }
+.project-open .ink-tools { top: calc(var(--nav-h) + 4px); }   /* clear of the open project's top edge */
 @media (hover: none), (max-width: 560px) { .ink-tools { display: none; } }
 .ink-tools button { font: 500 11px/1 var(--body); letter-spacing: .01em; color: var(--ink-soft); background: rgba(255,255,255,.7); border: 1px solid var(--rule); border-radius: 999px; padding: 4px 9px; cursor: pointer; backdrop-filter: blur(6px); transition: color .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease); }
 .ink-tools button:hover { color: var(--ink); border-color: rgba(28,33,64,.35); }
 .ink-tools .erase[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
-.project-open .ink-tools { display: none; }
 
 /* Fellowship badge (ThinkClear title + cover) */
 .badge { display: inline-flex; align-items: center; font: 600 12px/1 var(--body); letter-spacing: .01em; color: #2f4f5a; background: #dcecea; border-radius: 999px; padding: 5px 10px; white-space: nowrap; }
@@ -378,7 +378,9 @@ h1 { font-size: clamp(5.2rem, 13.5vw, 12.5rem); line-height: .9; }
 .md-stack img { max-height: none; }
 .md-fw { display: block; align-self: center; width: 100%; height: auto; max-height: min(40vh, 400px); }
 @media (max-width: 760px) { .md-fw { max-height: none; } }
-.md-stack .md-anat { border-radius: 4px; }
+.md-stack .md-anat { border-radius: 4px; align-self: center; width: 42%; }   /* the anatomy is context: smaller than the framework */
+.md-stack .md-credit { align-self: center; width: 42%; }
+@media (max-width: 760px) { .md-stack .md-anat, .md-stack .md-credit { width: 100%; } }
 .md-step { margin: 4px 0 -2px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
 .detail-fig figcaption a { color: inherit; }
 /* the results graph and its caption share one width: as wide as fits, capped by height so the graph never letterboxes */
@@ -621,7 +623,8 @@ h1 { font-size: clamp(5.2rem, 13.5vw, 12.5rem); line-height: .9; }
 @media (min-width: 761px) {
   .views { flex-shrink: 0; }
   .detail-fig { overflow-y: auto; }
-  .md-fw { max-height: clamp(260px, calc(100vh - 640px), 460px); }
+  .md-fw { max-height: clamp(380px, calc(100vh - 330px), 560px); }
+  .view.md-stack { padding-bottom: 6px; }
 }
 /* on tall screens every panel stops 3 lines (81px) under Docent's snapshot window instead of running to the bottom */
 @media (min-width: 761px) { .stage { max-height: 983px; } }
